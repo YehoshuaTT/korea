@@ -209,20 +209,10 @@ const MiniLesson = () => {
   );
 };
 
-/******************** Card Deck Game (new) ********************/
-const wordBank = [
-  { ko: "물", he: "מים", rom: "mul" },
-  { ko: "학교", he: "בית ספר", rom: "hakgyo" },
-  { ko: "버스", he: "אוטובוס", rom: "beoseu" },
-  { ko: "음식", he: "אוכל", rom: "eumsik" },
-  { ko: "친구", he: "חבר", rom: "chingu" },
-  { ko: "사랑", he: "אהבה", rom: "sarang" },
-  { ko: "커피", he: "קפה", rom: "keopi" },
-  { ko: "책", he: "ספר", rom: "chaek" },
-];
-
+/******************** Card Deck Game (now fetches from backend) ********************/
 const CardDeckGame = () => {
   const userId = useUserId();
+  const [items, setItems] = useState([]);
   const [idx, setIdx] = useState(0);
   const [choices, setChoices] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -230,23 +220,33 @@ const CardDeckGame = () => {
   const [score, setScore] = useState(0);
   const [progress, setProgress] = useState({ total_xp: 0, total_stars: 0, badges: [] });
 
-  const current = wordBank[idx];
+  const current = items[idx] || {ko:'', he:'', rom:''};
 
   useEffect(() => {
     const load = async () => {
-      const uid = userId; if (!uid) return;
-      try { const res = await axios.get(`${API}/progress/${uid}`); setProgress(res.data); } catch {}
+      try {
+        const res = await axios.get(`${API}/content/cards?limit=36`);
+        setItems(res.data.items || []);
+      } catch {}
     };
     load();
+  }, []);
+
+  useEffect(() => {
+    const loadP = async () => {
+      if (!userId) return;
+      try { const res = await axios.get(`${API}/progress/${userId}`); setProgress(res.data); } catch {}
+    };
+    loadP();
   }, [userId]);
 
   useEffect(() => {
-    // generate 3 options
-    const others = wordBank.filter((_, i) => i !== idx).map(w => w.he);
+    if (!items.length) return;
+    const others = items.filter((_, i) => i !== idx).map(w => w.he);
     const opts = [current.he, ...others.sort(() => 0.5 - Math.random()).slice(0, 2)];
     setChoices(opts.sort(() => 0.5 - Math.random()));
     setSelected(null); setCorrect(null);
-  }, [idx]);
+  }, [idx, items]);
 
   const onPlay = () => speak(current.ko);
 
@@ -264,10 +264,10 @@ const CardDeckGame = () => {
     }
   };
 
-  const next = () => { if (idx < wordBank.length - 1) setIdx(i => i + 1); };
+  const next = () => { if (idx < items.length - 1) setIdx(i => i + 1); };
   const prev = () => { if (idx > 0) setIdx(i => i - 1); };
 
-  const percent = Math.round(((idx + 1) / wordBank.length) * 100);
+  const percent = items.length ? Math.round(((idx + 1) / items.length) * 100) : 0;
 
   return (
     <div className="kf-bg kf-rtl">
@@ -280,14 +280,14 @@ const CardDeckGame = () => {
           </div>
           <div className="text-right">
             <div className="text-white/90 text-sm">XP כולל: <strong>{progress.total_xp}</strong></div>
-            <div className="text-white/70 text-xs">ציון סשן: {score}/{wordBank.length}</div>
+            <div className="text-white/70 text-xs">ציון סשן: {score}/{items.length || 0}</div>
           </div>
         </header>
 
         <div className="kf-glass kf-card p-6 mt-8 kf-fade-in">
           <div className="flex items-center justify-between">
             <div className="text-white/85">
-              <div className="text-sm">כרטיס {idx+1} מתוך {wordBank.length}</div>
+              <div className="text-sm">כרטיס {items.length ? idx+1 : 0} מתוך {items.length}</div>
               <div className="text-4xl md:text-5xl mt-2" style={{fontFamily: 'Noto Sans KR, Heebo, sans-serif'}}>{current.ko}</div>
               <div className="text-white/70 mt-1">({current.rom})</div>
             </div>
@@ -315,7 +315,7 @@ const CardDeckGame = () => {
           <div className="flex items-center justify-between mt-6">
             <div className="flex gap-2">
               <Button variant="secondary" onClick={prev} disabled={idx===0}>הקודם</Button>
-              <Button className="kf-cta" onClick={next} disabled={idx===wordBank.length-1}>הבא</Button>
+              <Button className="kf-cta" onClick={next} disabled={idx===items.length-1}>הבא</Button>
             </div>
             <div className="text-white/70 text-sm">התקדמות: {percent}%</div>
           </div>
@@ -329,45 +329,42 @@ const CardDeckGame = () => {
   );
 };
 
-/******************** Letters Game (A+B modes) ********************/
-const letters = [
-  { ch: 'ㄱ', he: 'ג/ק', rom: 'g/k', samples: ['가','거','고'] },
-  { ch: 'ㄴ', he: 'נ', rom: 'n', samples: ['나','너','노'] },
-  { ch: 'ㄷ', he: 'ד/ט', rom: 'd/t', samples: ['다','더','도'] },
-  { ch: 'ㄹ', he: 'ר/ל', rom: 'r/l', samples: ['라','러','로'] },
-  { ch: 'ㅁ', he: 'מ', rom: 'm', samples: ['마','머','모'] },
-  { ch: 'ㅂ', he: 'ב/פ', rom: 'b/p', samples: ['바','버','보'] },
-  { ch: 'ㅅ', he: 'ס', rom: 's', samples: ['사','서','소'] },
-  { ch: 'ㅇ', he: '—/נג', rom: 'ng/silent', samples: ['아','어','오'] },
-  { ch: 'ㅈ', he: 'ג׳', rom: 'j', samples: ['자','저','조'] },
-  { ch: 'ㅊ', he: 'צ׳', rom: 'ch', samples: ['차','처','초'] },
-  { ch: 'ㅋ', he: 'ק קשה', rom: 'k', samples: ['카','커','코'] },
-  { ch: 'ㅌ', he: 'ט קשה', rom: 't', samples: ['타','터','토'] },
-  { ch: 'ㅍ', he: 'פ קשה', rom: 'p', samples: ['파','퍼','포'] },
-  { ch: 'ㅎ', he: 'ה', rom: 'h', samples: ['하','허','호'] },
-];
-
+/******************** Letters Game (fetch letters & vowels) ********************/
 const LettersGame = () => {
   const userId = useUserId();
   const [mode, setMode] = useState('A'); // A: אות→צליל, B: צליל→אות
   const [idx, setIdx] = useState(0);
+  const [letters, setLetters] = useState([]);
+  const [vowels, setVowels] = useState([]);
   const [choices, setChoices] = useState([]);
   const [selected, setSelected] = useState(null);
   const [correct, setCorrect] = useState(null);
   const [played, setPlayed] = useState('');
   const [progress, setProgress] = useState({ total_xp: 0, total_stars: 0, badges: [] });
 
-  const current = letters[idx];
+  const current = letters[idx] || {ch:'', he:'', rom:'', samples:[]};
 
   useEffect(() => {
     const load = async () => {
+      try {
+        const res = await axios.get(`${API}/content/letters`);
+        setLetters(res.data.letters || []);
+        setVowels(res.data.vowels || []);
+      } catch {}
+    };
+    load();
+  }, []);
+
+  useEffect(() => {
+    const loadP = async () => {
       if (!userId) return;
       try { const res = await axios.get(`${API}/progress/${userId}`); setProgress(res.data); } catch {}
     };
-    load();
+    loadP();
   }, [userId]);
 
   const buildChoices = () => {
+    if (!letters.length) return;
     if (mode === 'A') {
       const pool = letters.filter((_, i) => i !== idx).map(l => l.he);
       const opts = [current.he, ...pool.sort(() => 0.5 - Math.random()).slice(0, 2)];
@@ -380,13 +377,12 @@ const LettersGame = () => {
     setSelected(null); setCorrect(null);
   };
 
-  useEffect(() => { buildChoices(); }, [idx, mode]);
+  useEffect(() => { buildChoices(); }, [idx, mode, letters]);
 
   const speakSamples = () => {
-    // speak 2-3 samples quickly
-    const list = current.samples;
+    const list = (current.samples || []).slice(0,3);
     list.forEach((syll, i) => setTimeout(() => speak(syll), i * 500));
-    setPlayed(list[0]);
+    setPlayed(list[0] || '');
   };
 
   const answer = async (opt) => {
@@ -427,7 +423,7 @@ const LettersGame = () => {
         <div className="kf-glass kf-card p-6 mt-6 kf-fade-in">
           <div className="flex items-center justify-between">
             <div className="text-white/85">
-              <div className="text-sm">אות {idx+1} מתוך {letters.length}</div>
+              <div className="text-sm">אות {letters.length ? idx+1 : 0} מתוך {letters.length}</div>
               <div className="text-5xl md:text-6xl mt-2 flex items-center gap-3" style={{fontFamily: 'Noto Sans KR, Heebo, sans-serif'}}>
                 <Type size={24} /> {current.ch}
               </div>
