@@ -52,5 +52,10 @@ body{ font-family: 'Heebo', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI'
 
 .kf-choice{ text-align:right; }
 
+/* segmented control */
+.kf-seg{ display:inline-flex; background: rgba(255,255,255,0.06); border:1px solid var(--kf-border); border-radius:999px; padding:4px; gap:4px; }
+.kf-seg button{ color:#eaeaea; border-radius:999px; padding:6px 10px; border:1px solid transparent; }
+.kf-seg button.active{ background: #fff; color:#0b0c0d; }
+
 /* Ensure RTL layout */
 .kf-rtl{ direction: rtl; }
