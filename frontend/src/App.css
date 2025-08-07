@@ -1,34 +1,37 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* KoreFun – Mint/Peach Fresh Theme */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+:root{
+  --kf-mint:#b7f4de; /* light mint */
+  --kf-mint-deep:#50c2a8; /* deep mint */
+  --kf-peach:#ffd6bf; /* light peach */
+  --kf-peach-deep:#ff996e; /* deep peach */
+  --kf-ink:#0e0f10; /* near black */
+  --kf-ink-2:#1a1c1e; /* card bg */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+body{ font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+.kf-bg{
+  background: radial-gradient(1200px 600px at 80% -10%, var(--kf-peach) 0%, transparent 60%),
+              radial-gradient(1000px 600px at -10% 20%, var(--kf-mint) 0%, transparent 55%),
+              var(--kf-ink);
+  min-height: 100vh;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
+.kf-glass{ background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 40px rgba(0,0,0,0.3); backdrop-filter: blur(18px); }
 
-.App-link {
-    color: #61dafb;
-}
+.kf-cta{ background: linear-gradient(90deg, var(--kf-mint-deep), var(--kf-peach-deep)); color:#0b0c0d; font-weight:700; border-radius:999px; }
+.kf-cta:hover{ filter: brightness(1.05); }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
+.kf-title{ color: white; font-weight:800; letter-spacing: -0.02em; }
+.kf-sub{ color: rgba(255,255,255,0.82); }
+
+.kf-card-title{ color:white; font-weight:700 }
+.kf-card-sub{ color: rgba(255,255,255,0.8) }
+
+/* micro-animations */
+.kf-fade-in{ animation: kfFade 600ms ease-out both; }
+@keyframes kfFade{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform: translateY(0);} }
+
+/* buttons and inputs from shadcn already styled via tailwind vars */
