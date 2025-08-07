@@ -1,37 +1,56 @@
-/* KoreFun – Mint/Peach Fresh Theme */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+/* KoreFun – Mint/Peach Fresh Theme (refined) */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&family=Noto+Sans+KR:wght@400;700&display=swap');
 
 :root{
-  --kf-mint:#b7f4de; /* light mint */
-  --kf-mint-deep:#50c2a8; /* deep mint */
-  --kf-peach:#ffd6bf; /* light peach */
-  --kf-peach-deep:#ff996e; /* deep peach */
-  --kf-ink:#0e0f10; /* near black */
-  --kf-ink-2:#1a1c1e; /* card bg */
+  --kf-mint:#baf3e0; /* light mint */
+  --kf-mint-deep:#32bea6; /* deep mint */
+  --kf-peach:#ffe0d1; /* light peach */
+  --kf-peach-deep:#ff9e75; /* deep peach */
+  --kf-ink:#0b0c0d; /* near black */
+  --kf-ink-2:#15181a; /* card bg */
+  --kf-border: rgba(255,255,255,0.10);
 }
 
-body{ font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+body{ font-family: 'Heebo', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
 .kf-bg{
-  background: radial-gradient(1200px 600px at 80% -10%, var(--kf-peach) 0%, transparent 60%),
-              radial-gradient(1000px 600px at -10% 20%, var(--kf-mint) 0%, transparent 55%),
+  background: radial-gradient(900px 500px at 85% -10%, var(--kf-peach) 0%, transparent 60%),
+              radial-gradient(750px 450px at -10% 25%, var(--kf-mint) 0%, transparent 55%),
               var(--kf-ink);
   min-height: 100vh;
 }
 
-.kf-glass{ background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 40px rgba(0,0,0,0.3); backdrop-filter: blur(18px); }
+.kf-container{ max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.kf-nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.kf-brand{ color:#fff; font-weight:800; letter-spacing:-0.02em; }
+.kf-tabs{ display:flex; gap:8px; }
+.kf-tab{ color:#eaeaea; background:transparent; border:1px solid var(--kf-border); border-radius:999px; padding:8px 14px; }
+.kf-tab:hover{ border-color:rgba(255,255,255,0.2); }
+.kf-tab.active{ background:linear-gradient(90deg, var(--kf-mint-deep), var(--kf-peach-deep)); color:#0b0c0d; font-weight:700; }
+
+.kf-glass{ background: rgba(255,255,255,0.06); border:1px solid var(--kf-border); box-shadow: 0 10px 40px rgba(0,0,0,0.35); backdrop-filter: blur(18px); }
 
 .kf-cta{ background: linear-gradient(90deg, var(--kf-mint-deep), var(--kf-peach-deep)); color:#0b0c0d; font-weight:700; border-radius:999px; }
-.kf-cta:hover{ filter: brightness(1.05); }
+.kf-cta:hover{ filter: brightness(1.06); }
 
 .kf-title{ color: white; font-weight:800; letter-spacing: -0.02em; }
 .kf-sub{ color: rgba(255,255,255,0.82); }
+
+.kf-card{ border-radius: 16px; overflow:hidden; }
+.kf-card:hover{ transform: translateY(-2px); transition: transform 180ms ease; }
 
 .kf-card-title{ color:white; font-weight:700 }
 .kf-card-sub{ color: rgba(255,255,255,0.8) }
 
 /* micro-animations */
-.kf-fade-in{ animation: kfFade 600ms ease-out both; }
+.kf-fade-in{ animation: kfFade 500ms ease-out both; }
 @keyframes kfFade{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform: translateY(0);} }
 
-/* buttons and inputs from shadcn already styled via tailwind vars */
+.kf-play{ border-radius: 999px; background: rgba(255,255,255,0.08); border:1px solid var(--kf-border); padding:10px 14px; color:#fff; display:inline-flex; align-items:center; gap:8px; }
+.kf-play:hover{ background: rgba(255,255,255,0.12); transition: background 180ms ease; }
+
+.kf-choice{ text-align:right; }
+
+/* Ensure RTL layout */
+.kf-rtl{ direction: rtl; }
