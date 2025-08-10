@@ -38,17 +38,117 @@ const speak = (text) => {
   }
 };
 
-/******************** Mini Lesson (existing) ********************/
-const koreanLesson = {
-  key: "greetings_intro",
-  title: "ברוכים הבאים: היכרויות וברכות",
-  items: [
-    { ko: "안녕하세요", he: "שלום (מנומס)", rom: "annyeonghaseyo", tip: "אומרים למבוגרים או לאנשים שלא מכירים" },
-    { ko: "감사합니다", he: "תודה רבה", rom: "gamsahamnida", tip: "פורמלי ומנומס" },
-    { ko: "죄송합니다", he: "סליחה / מצטער", rom: "joesonghamnida", tip: "כשאתם מתנצלים" },
-    { ko: "안녕히 가세요", he: "להתראות (למי שהולך)", rom: "annyeonghi gaseyo", tip: "לאדם שעוזב" },
-  ],
-};
+/******************** Enhanced Lessons ********************/
+const koreanLessons = [
+  {
+    key: "greetings_intro",
+    title: "ברוכים הבאים: היכרויות וברכות",
+    description: "ביטויים בסיסיים לפגישות ראשונות",
+    items: [
+      { ko: "안녕하세요", he: "שלום (מנומס)", rom: "annyeonghaseyo", tip: "הברכה הכי נפוצה - מתאים לכל מצב" },
+      { ko: "처음 뵙겠습니다", he: "נעים להכיר", rom: "cheoeum boepgetseumnida", tip: "כשפוגשים מישהו בפעם הראשונה" },
+      { ko: "감사합니다", he: "תודה רבה", rom: "gamsahamnida", tip: "תודה פורמלית ומנומסת" },
+      { ko: "죄송합니다", he: "סליחה / מצטער", rom: "joesonghamnida", tip: "התנצלות פורמלית" },
+      { ko: "안녕히 가세요", he: "להתראות (למי שהולך)", rom: "annyeonghi gaseyo", tip: "אומרים למי שעוזב" },
+      { ko: "안녕히 계세요", he: "להתראות (למי שנשאר)", rom: "annyeonghi gyeseyo", tip: "אומרים כשאתם עוזבים" },
+    ],
+  },
+  {
+    key: "daily_conversation",
+    title: "שיחת יומיום: איך אתה?",
+    description: "ביטויים לשיחות יומיומיות",
+    items: [
+      { ko: "어떻게 지내세요?", he: "איך אתה?", rom: "eotteoke jinaeseyo?", tip: "שאלה נימוסית על מצב הרוח" },
+      { ko: "잘 지내요", he: "אני בסדר", rom: "jal jinaeyo", tip: "תשובה חיובית" },
+      { ko: "괜찮아요", he: "זה בסדר", rom: "gwaenchanayo", tip: "הכל בסדר, לא רע" },
+      { ko: "피곤해요", he: "אני עייף", rom: "pigonhaeyo", tip: "כשאתם עייפים" },
+      { ko: "바빠요", he: "אני עסוק", rom: "bappayo", tip: "כשיש הרבה עבודה" },
+      { ko: "시간 있어요?", he: "יש לך זמן?", rom: "sigan isseoyo?", tip: "כשרוצים לבקש משהו" },
+    ],
+  },
+  {
+    key: "food_ordering",
+    title: "הזמנת אוכל: במסעדה",
+    description: "ביטויים חיוניים לאכילה בחוץ",
+    items: [
+      { ko: "메뉴 주세요", he: "תפריט בבקשה", rom: "menyu juseyo", tip: "הביטוי הראשון במסעדה" },
+      { ko: "이거 주세요", he: "את זה בבקשה", rom: "igeo juseyo", tip: "כשמצביעים על פריט בתפריט" },
+      { ko: "맛있어요", he: "זה טעים", rom: "masisseoyo", tip: "כשהאוכל טוב" },
+      { ko: "잘 먹겠습니다", he: "אני אוכל טוב", rom: "jal meokgetseumnida", tip: "אומרים לפני הארוחה" },
+      { ko: "잘 먹었습니다", he: "אכלתי טוב", rom: "jal meogeotseumnida", tip: "אומרים אחרי הארוחה" },
+      { ko: "계산서 주세요", he: "החשבון בבקשה", rom: "gyesanseo juseyo", tip: "כשרוצים לשלם" },
+    ],
+  },
+  {
+    key: "shopping_basics",
+    title: "קניות: במרכז המסחר",
+    description: "מילים וביטויים לקניות יומיומיות",
+    items: [
+      { ko: "얼마예요?", he: "כמה זה עולה?", rom: "eolmayeyo?", tip: "השאלה החשובה ביותר בקניות" },
+      { ko: "비싸요", he: "זה יקר", rom: "bissayo", tip: "כשהמחיר גבוה" },
+      { ko: "싸요", he: "זה זול", rom: "ssayo", tip: "כשזה מחיר טוב" },
+      { ko: "할인해요?", he: "יש הנחה?", rom: "harinhaeyo?", tip: "לנסות להוזיל את המחיר" },
+      { ko: "신용카드 돼요?", he: "אפשר כרטיס אשראי?", rom: "sinyongkadeu dwaeyo?", tip: "לשאול על אפשרות תשלום" },
+      { ko: "포장해 주세요", he: "אריזו לי בבקשה", rom: "pojanghae juseyo", tip: "לבקש לארוז" },
+    ],
+  },
+  {
+    key: "directions_travel",
+    title: "כיוונים וטיולים: איפה זה?",
+    description: "ניווט בעיר ושאילת כיוונים",
+    items: [
+      { ko: "어디예요?", he: "איפה זה?", rom: "eodiyeyo?", tip: "שאלה בסיסית למיקום" },
+      { ko: "지하철역이 어디예요?", he: "איפה תחנת המטרו?", rom: "jihacheol-yeogi eodiyeyo?", tip: "למצוא תחבורה ציבורית" },
+      { ko: "멀어요?", he: "זה רחוק?", rom: "meoreoyo?", tip: "לשאול על מרחק" },
+      { ko: "가까워요", he: "זה קרוב", rom: "gakkawoyo", tip: "כשהמקום בקרבת מקום" },
+      { ko: "직진하세요", he: "ישר קדימה", rom: "jikjinhaseyo", tip: "הוראה לכיוון" },
+      { ko: "왼쪽으로 가세요", he: "לכו שמאלה", rom: "oenjjoge gaseyo", tip: "פנייה שמאלה" },
+      { ko: "오른쪽으로 가세요", he: "לכו ימינה", rom: "oreunjjoge gaseyo", tip: "פנייה ימינה" },
+    ],
+  },
+  {
+    key: "time_schedule",
+    title: "זמן ומועדים: מתי נפגש?",
+    description: "דיבור על זמן, שעות ותכניות",
+    items: [
+      { ko: "지금 몇 시예요?", he: "כמה השעה עכשיו?", rom: "jigeum myeot siyeyo?", tip: "לשאול את השעה" },
+      { ko: "언제 와요?", he: "מתי אתה בא?", rom: "eonje wayo?", tip: "לשאול על זמן הגעה" },
+      { ko: "내일 뭐 해요?", he: "מה אתה עושה מחר?", rom: "naeil mwo haeyo?", tip: "לשאול על תוכניות" },
+      { ko: "시간 있어요?", he: "יש לך זמן?", rom: "sigan isseoyo?", tip: "לבדוק זמינות" },
+      { ko: "늦었어요", he: "איחרתי", rom: "neujeotsseoyo", tip: "כשמגיעים מאוחר" },
+      { ko: "빨리 와요", he: "בואו מהר", rom: "ppalli wayo", tip: "לבקש להזדרז" },
+    ],
+  },
+  {
+    key: "weather_feelings",
+    title: "מזג אויר ורגשות: איך מרגישים?",
+    description: "דיבור על מזג האויר והרגשות",
+    items: [
+      { ko: "날씨가 좋아요", he: "מזג האויר יפה", rom: "nalssiga joayo", tip: "ביום שמשי ונעים" },
+      { ko: "추워요", he: "קר", rom: "chuwoyo", tip: "כשהטמפרטורה נמוכה" },
+      { ko: "더워요", he: "חם", rom: "deowoyo", tip: "כשהטמפרטורה גבוהה" },
+      { ko: "비가 와요", he: "יורד גשם", rom: "biga wayo", tip: "לתאר מזג אויר גשום" },
+      { ko: "행복해요", he: "אני מאושר", rom: "haengbokhaeyo", tip: "כשמרגישים טוב" },
+      { ko: "슬퍼요", he: "אני עצוב", rom: "seulpeoyo", tip: "כשמרגישים רע" },
+    ],
+  },
+  {
+    key: "family_relationships",
+    title: "משפחה וקרובים: מי זה?",
+    description: "דיבור על בני משפחה וקרובים",
+    items: [
+      { ko: "가족이 몇 명이에요?", he: "כמה אנשים במשפחה?", rom: "gajogi myeot myeongieyo?", tip: "שאלה על גודל המשפחה" },
+      { ko: "엄마예요", he: "זאת אמא שלי", rom: "eommayeyo", tip: "להציג את האמא" },
+      { ko: "아빠예요", he: "זה אבא שלי", rom: "appayeyo", tip: "להציג את האבא" },
+      { ko: "형이 있어요", he: "יש לי אח גדול", rom: "hyeongi isseoyo", tip: "גבר מדבר על אח גדול" },
+      { ko: "언니가 있어요", he: "יש לי אחות גדולה", rom: "eonniga isseoyo", tip: "אישה מדברת על אחות גדולה" },
+      { ko: "동생이 있어요", he: "יש לי אח/אחות צעיר/ה", rom: "dongsaengi isseoyo", tip: "על אח או אחות צעירים" },
+    ],
+  }
+];
+
+// Default to first lesson for backward compatibility
+const koreanLesson = koreanLessons[0];
 
 const useSpeechRecognition = () => {
   const [supported, setSupported] = useState(false);
@@ -70,13 +170,17 @@ const useSpeechRecognition = () => {
 const MiniLesson = () => {
   const userId = useUserId();
   const { supported, recRef } = useSpeechRecognition();
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [choices, setChoices] = useState([]);
   const [selected, setSelected] = useState(null);
   const [correct, setCorrect] = useState(null);
   const [xp, setXp] = useState(0);
   const [progress, setProgress] = useState({ total_xp: 0, total_stars: 0, badges: [] });
-  const current = koreanLesson.items[step];
+  const [showLessonSelect, setShowLessonSelect] = useState(false);
+  
+  const currentLesson = koreanLessons[selectedLessonIndex];
+  const current = currentLesson.items[step];
 
   useEffect(() => {
     const load = async () => {
@@ -87,11 +191,11 @@ const MiniLesson = () => {
   }, [userId]);
 
   useEffect(() => {
-    const others = koreanLesson.items.filter((_, idx) => idx !== step).map(i => i.he);
+    const others = currentLesson.items.filter((_, idx) => idx !== step).map(i => i.he);
     const shuffled = others.sort(() => 0.5 - Math.random()).slice(0, 2);
     const opts = [...shuffled, current.he].sort(() => 0.5 - Math.random());
     setChoices(opts); setSelected(null); setCorrect(null);
-  }, [step]);
+  }, [step, selectedLessonIndex]);
 
   const onCheck = async (opt) => {
     setSelected(opt);
@@ -100,7 +204,7 @@ const MiniLesson = () => {
     const delta = isCorrect ? 10 : 0;
     setXp((prev) => prev + delta);
     if (isCorrect) {
-      await axios.post(`${API}/progress/award`, { user_id: userId, xp_delta: delta, stars: 1, lesson_key: koreanLesson.key });
+      await axios.post(`${API}/progress/award`, { user_id: userId, xp_delta: delta, stars: 1, lesson_key: currentLesson.key });
       const p = await axios.get(`${API}/progress/${userId}`);
       setProgress(p.data);
     }
@@ -117,7 +221,7 @@ const MiniLesson = () => {
         const ok = said && said.replace(/\s/g, "") === current.ko.replace(/\s/g, "");
         setCorrect(ok);
         if (ok) {
-          await axios.post(`${API}/progress/award`, { user_id: userId, xp_delta: 50, stars: 2, lesson_key: koreanLesson.key, badge: "Perfect Speaker" });
+          await axios.post(`${API}/progress/award`, { user_id: userId, xp_delta: 50, stars: 2, lesson_key: currentLesson.key, badge: "Perfect Speaker" });
           const p = await axios.get(`${API}/progress/${userId}`);
           setProgress(p.data);
         }
@@ -129,8 +233,42 @@ const MiniLesson = () => {
     });
   };
 
-  const nextStep = () => { if (step < koreanLesson.items.length - 1) setStep(step + 1); };
+  const nextStep = () => { if (step < currentLesson.items.length - 1) setStep(step + 1); };
   const prevStep = () => { if (step > 0) setStep(step - 1); };
+
+  const changeLesson = (index) => {
+    setSelectedLessonIndex(index);
+    setStep(0);
+    setShowLessonSelect(false);
+    setSelected(null);
+    setCorrect(null);
+  };
+
+  if (showLessonSelect) {
+    return (
+      <div className="kf-bg kf-rtl">
+        <div className="kf-container">
+          <Header />
+          <div className="mt-8">
+            <h2 className="kf-title text-2xl mb-6">בחרו שיעור ללימוד:</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {koreanLessons.map((lesson, index) => (
+                <Card key={lesson.key} className="kf-card kf-glass cursor-pointer hover:scale-105 transition-transform" onClick={() => changeLesson(index)}>
+                  <CardHeader>
+                    <CardTitle className="kf-card-title text-lg">{lesson.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-white/80 text-sm">{lesson.description}</p>
+                    <p className="text-white/60 text-xs mt-2">{lesson.items.length} ביטויים</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="kf-bg kf-rtl">
@@ -139,7 +277,10 @@ const MiniLesson = () => {
         <header className="flex items-center justify-between kf-fade-in mt-6">
           <div>
             <h1 className="kf-title text-3xl md:text-5xl">KoreFun – ללמוד קוריאנית בדרך כיפית</h1>
-            <p className="kf-sub mt-2">נושא: {koreanLesson.title} • שלב {step + 1}/{koreanLesson.items.length}</p>
+            <p className="kf-sub mt-2">{currentLesson.title} • שלב {step + 1}/{currentLesson.items.length}</p>
+            <Button variant="secondary" className="mt-2" onClick={() => setShowLessonSelect(true)}>
+              שנה שיעור
+            </Button>
           </div>
           <div className="text-right">
             <div className="text-white/90 text-sm">XP כולל: <strong>{progress.total_xp}</strong></div>
@@ -196,7 +337,7 @@ const MiniLesson = () => {
         <div className="mt-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button variant="secondary" onClick={prevStep} disabled={step===0}>הקודם</Button>
-            <Button className="kf-cta" onClick={nextStep} disabled={step===koreanLesson.items.length-1}>הבא</Button>
+            <Button className="kf-cta" onClick={nextStep} disabled={step===currentLesson.items.length-1}>הבא</Button>
           </div>
           <div className="flex items-center gap-2 text-white/80">
             <Sparkles size={18} color="#b7f3e0" /> XP בסשן: {xp}
@@ -212,6 +353,8 @@ const MiniLesson = () => {
 /******************** Card Deck Game (now fetches from backend) ********************/
 const CardDeckGame = () => {
   const userId = useUserId();
+  const difficultyRef = useRef(null);
+  const startButtonRef = useRef(null);
   const [items, setItems] = useState([]);
   const [idx, setIdx] = useState(0);
   const [choices, setChoices] = useState([]);
@@ -219,18 +362,64 @@ const CardDeckGame = () => {
   const [correct, setCorrect] = useState(null);
   const [score, setScore] = useState(0);
   const [progress, setProgress] = useState({ total_xp: 0, total_stars: 0, badges: [] });
+  const [gameMode, setGameMode] = useState('setup'); // 'setup', 'playing', 'completed'
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedDifficulty, setSelectedDifficulty] = useState('easy');
+  const [showDifficulty, setShowDifficulty] = useState(false);
+  const [showStartButton, setShowStartButton] = useState(false);
+  
+  // Available categories
+  const categories = [
+    { id: 'all', name: 'כל הקטגוריות', icon: '🌟' },
+    { id: 'food', name: 'מאכלים ומשקאות', icon: '🍜' },
+    { id: 'place', name: 'מקומות ותחבורה', icon: '🏫' },
+    { id: 'people', name: 'אנשים ומשפחה', icon: '👨‍👩‍👧‍👦' },
+    { id: 'social', name: 'ביטויים חברתיים', icon: '💬' },
+    { id: 'shopping', name: 'קניות וכסף', icon: '💰' },
+    { id: 'daily', name: 'חפצים יומיומיים', icon: '📱' },
+    { id: 'time', name: 'זמן ותאריכים', icon: '⏰' },
+    { id: 'weather', name: 'מזג אויר ועונות', icon: '☀️' },
+    { id: 'color', name: 'צבעים', icon: '🎨' },
+    { id: 'number', name: 'מספרים', icon: '🔢' },
+    { id: 'emotion', name: 'רגשות', icon: '😊' },
+    { id: 'verb', name: 'פעולות ופעלים', icon: '🏃' },
+    { id: 'body', name: 'חלקי גוף', icon: '👤' },
+    { id: 'phrase', name: 'ביטויים נפוצים', icon: '💭' }
+  ];
+
+  // Difficulty levels
+  const difficulties = [
+    { id: 'easy', name: 'קל (12 קלפים)', count: 12, description: 'מילים בסיסיות' },
+    { id: 'medium', name: 'בינוני (24 קלפים)', count: 24, description: 'מילים נפוצות' },
+    { id: 'hard', name: 'קשה (50 קלפים)', count: 50, description: 'מילים מתקדמות' },
+    { id: 'expert', name: 'מומחה (100+ קלפים)', count: 100, description: 'כל המילים' }
+  ];
 
   const current = items[idx] || {ko:'', he:'', rom:''};
 
   useEffect(() => {
     const load = async () => {
+      if (gameMode !== 'playing') return;
+      console.log('Loading cards for game mode:', gameMode, 'category:', selectedCategory, 'difficulty:', selectedDifficulty);
       try {
-        const res = await axios.get(`${API}/content/cards?limit=36`);
+        const difficulty = difficulties.find(d => d.id === selectedDifficulty);
+        const category = selectedCategory === 'all' ? undefined : selectedCategory;
+        const url = `${API}/content/cards?limit=${difficulty.count}${category ? `&category=${category}` : ''}`;
+        console.log('API URL:', url);
+        console.log('BACKEND_URL:', BACKEND_URL, 'API:', API);
+        const res = await axios.get(url);
+        console.log('API Response:', res.data);
         setItems(res.data.items || []);
-      } catch {}
+        setIdx(0);
+        setScore(0);
+        console.log(`נטענו ${res.data.count} קלפים מקטגוריה: ${categories.find(c => c.id === selectedCategory)?.name || 'כל הקטגוריות'}`);
+      } catch (e) {
+        console.error("שגיאה בטעינת קלפים:", e);
+        console.error("Error details:", e.response?.data, e.response?.status);
+      }
     };
     load();
-  }, []);
+  }, [gameMode, selectedCategory, selectedDifficulty]);
 
   useEffect(() => {
     const loadP = async () => {
@@ -264,8 +453,28 @@ const CardDeckGame = () => {
     }
   };
 
-  const next = () => { if (idx < items.length - 1) setIdx(i => i + 1); };
+  const next = () => { 
+    if (idx < items.length - 1) {
+      setIdx(i => i + 1);
+    } else {
+      // Game completed!
+      setGameMode('completed');
+    }
+  };
   const prev = () => { if (idx > 0) setIdx(i => i - 1); };
+
+  const startNewGame = () => {
+    setGameMode('playing');
+  };
+
+  const backToSetup = () => {
+    setGameMode('setup');
+    setItems([]);
+    setIdx(0);
+    setScore(0);
+    setShowDifficulty(false);
+    setShowStartButton(false);
+  };
 
   const percent = items.length ? Math.round(((idx + 1) / items.length) * 100) : 0;
 
@@ -273,57 +482,207 @@ const CardDeckGame = () => {
     <div className="kf-bg kf-rtl">
       <div className="kf-container">
         <Header />
-        <header className="flex items-center justify-between mt-6">
-          <div>
-            <h1 className="kf-title text-3xl md:text-5xl">משחק קלפים: מילה → משמעות</h1>
-            <p className="kf-sub mt-2">שמעו את המילה הקוריאנית ובחרו את התשובה הנכונה</p>
-          </div>
-          <div className="text-right">
-            <div className="text-white/90 text-sm">XP כולל: <strong>{progress.total_xp}</strong></div>
-            <div className="text-white/70 text-xs">ציון סשן: {score}/{items.length || 0}</div>
-          </div>
-        </header>
+        
+        {/* Game Setup Screen */}
+        {gameMode === 'setup' && (
+          <div className="mt-6">
+            <header className="text-center mb-8">
+              <h1 className="kf-title text-3xl md:text-5xl">משחק קלפים קוריאני</h1>
+              <p className="kf-sub mt-2">בחרו קטגוריה ורמת קושי להתחיל 🎯</p>
+            </header>
 
-        <div className="kf-glass kf-card p-6 mt-8 kf-fade-in">
-          <div className="flex items-center justify-between">
-            <div className="text-white/85">
-              <div className="text-sm">כרטיס {items.length ? idx+1 : 0} מתוך {items.length}</div>
-              <div className="text-4xl md:text-5xl mt-2" style={{fontFamily: 'Noto Sans KR, Heebo, sans-serif'}}>{current.ko}</div>
-              <div className="text-white/70 mt-1">({current.rom})</div>
+            <div className="grid gap-6 max-w-4xl mx-auto">
+              {/* Category Selection */}
+              <div className="kf-glass kf-card p-6">
+                <h2 className="text-xl font-bold text-white mb-4">📚 בחירת קטגוריה</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() => {
+                        console.log('Category clicked:', cat.id, cat.name);
+                        setSelectedCategory(cat.id);
+                        setShowDifficulty(true);
+                        // גלילה לרמת הקושי אחרי delay קטן
+                        setTimeout(() => {
+                          difficultyRef.current?.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'center' 
+                          });
+                        }, 300);
+                      }}
+                      className={`p-3 rounded-lg text-sm transition-all duration-300 transform hover:scale-105 ${
+                        selectedCategory === cat.id 
+                          ? 'bg-purple-600 text-white ring-2 ring-purple-300 shadow-lg shadow-purple-500/25'
+                          : 'bg-white/10 text-white/90 hover:bg-white/20 hover:shadow-lg'
+                      }`}
+                    >
+                      <div className="text-lg mb-1">{cat.icon}</div>
+                      <div className="font-medium">{cat.name}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Difficulty Selection */}
+              {showDifficulty && (
+                <div 
+                  ref={difficultyRef}
+                  className="kf-glass kf-card p-6 animate-[fadeInUp_0.5s_ease-out] transform transition-all duration-300"
+                >
+                  <h2 className="text-xl font-bold text-white mb-4">🎯 רמת קושי</h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {difficulties.map((diff) => (
+                      <button
+                        key={diff.id}
+                        onClick={() => {
+                          console.log('Difficulty clicked:', diff.id, diff.name);
+                          setSelectedDifficulty(diff.id);
+                          setShowStartButton(true);
+                          // גלילה לכפתור ההתחלה אחרי delay קטן
+                          setTimeout(() => {
+                            startButtonRef.current?.scrollIntoView({ 
+                              behavior: 'smooth', 
+                              block: 'center' 
+                            });
+                          }, 300);
+                        }}
+                        className={`p-4 rounded-lg text-right transition-all duration-300 transform hover:scale-105 ${
+                          selectedDifficulty === diff.id
+                            ? 'bg-emerald-600 text-white ring-2 ring-emerald-300 shadow-lg shadow-emerald-500/25'
+                            : 'bg-white/10 text-white/90 hover:bg-white/20 hover:shadow-lg'
+                        }`}
+                      >
+                        <div className="font-bold text-lg">{diff.name}</div>
+                        <div className="text-sm opacity-80">{diff.description}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Start Button */}
+              {showStartButton && (
+                <div 
+                  ref={startButtonRef}
+                  className="text-center animate-[fadeInUp_0.5s_ease-out] transform transition-all duration-300"
+                >
+                  <Button 
+                    onClick={() => {
+                      console.log('Start game clicked! Category:', selectedCategory, 'Difficulty:', selectedDifficulty);
+                      startNewGame();
+                    }} 
+                    className="kf-cta px-8 py-3 text-lg animate-pulse hover:animate-none transition-all duration-300 transform hover:scale-105"
+                  >
+                    🚀 התחל משחק
+                  </Button>
+                  <div className="mt-2 text-white/70 text-sm animate-[fadeIn_1s_ease-out_0.5s_both]">
+                    משחק עם {difficulties.find(d => d.id === selectedDifficulty)?.count} קלפים
+                    מקטגוריה: {categories.find(c => c.id === selectedCategory)?.name}
+                  </div>
+                </div>
+              )}
             </div>
-            <button className="kf-play" onClick={onPlay}><Play size={18} /> נגן</button>
           </div>
+        )}
 
-          <div className="mt-6 grid md:grid-cols-3 gap-3">
-            {choices.map((opt) => (
-              <Button key={opt} onClick={() => answer(opt)} variant="secondary" className={`justify-center ${selected===opt ? (correct ? 'bg-emerald-500 text-black' : 'bg-red-400 text-black') : ''}`}>
-                {opt}
-              </Button>
-            ))}
-          </div>
+        {/* Playing Screen */}
+        {gameMode === 'playing' && (
+          <div className="mt-6">
+            <header className="flex items-center justify-between">
+              <div>
+                <h1 className="kf-title text-2xl md:text-4xl">
+                  {categories.find(c => c.id === selectedCategory)?.icon} {categories.find(c => c.id === selectedCategory)?.name}
+                </h1>
+                <p className="kf-sub mt-1">
+                  {difficulties.find(d => d.id === selectedDifficulty)?.name} - שמעו ובחרו תשובה נכונה
+                </p>
+              </div>
+              <div className="text-right">
+                <div className="text-white/90 text-sm">XP כולל: <strong>{progress.total_xp}</strong></div>
+                <div className="text-white/70 text-xs">ציון: {score}/{items.length || 0}</div>
+                <Button onClick={backToSetup} variant="secondary" className="mt-2 text-xs px-2 py-1">
+                  שנה הגדרות
+                </Button>
+              </div>
+            </header>
 
-          <div className="mt-4">
-            <Progress value={percent} />
-          </div>
+            <div className="kf-glass kf-card p-6 mt-6 kf-fade-in">
+              <div className="flex items-center justify-between">
+                <div className="text-white/85">
+                  <div className="text-sm">כרטיס {items.length ? idx+1 : 0} מתוך {items.length}</div>
+                  <div className="text-4xl md:text-5xl mt-2" style={{fontFamily: 'Noto Sans KR, Heebo, sans-serif'}}>{current.ko}</div>
+                  <div className="text-white/70 mt-1">({current.rom})</div>
+                </div>
+                <button className="kf-play" onClick={onPlay}><Play size={18} /> נגן</button>
+              </div>
 
-          {correct !== null && (
-            <div className={`mt-3 text-sm ${correct ? 'text-emerald-300' : 'text-red-300'}`}>
-              {correct ? 'נכון! +10 XP' : 'לא מדויק — נסו שוב'}
+              <div className="mt-6 grid md:grid-cols-3 gap-3">
+                {choices.map((opt) => (
+                  <Button key={opt} onClick={() => answer(opt)} variant="secondary" className={`justify-center ${selected===opt ? (correct ? 'bg-emerald-500 text-black' : 'bg-red-400 text-black') : ''}`}>
+                    {opt}
+                  </Button>
+                ))}
+              </div>
+
+              <div className="mt-4">
+                <Progress value={percent} />
+              </div>
+
+              {correct !== null && (
+                <div className={`mt-3 text-sm ${correct ? 'text-emerald-300' : 'text-red-300'}`}>
+                  {correct ? 'נכון! +10 XP' : 'לא מדויק — נסו שוב'}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between mt-6">
+                <div className="flex gap-2">
+                  <Button variant="secondary" onClick={prev} disabled={idx===0}>הקודם</Button>
+                  <Button className="kf-cta" onClick={next}>
+                    {idx === items.length - 1 ? 'סיים משחק' : 'הבא'}
+                  </Button>
+                </div>
+                <div className="text-white/70 text-sm">התקדמות: {percent}%</div>
+              </div>
             </div>
-          )}
 
-          <div className="flex items-center justify-between mt-6">
-            <div className="flex gap-2">
-              <Button variant="secondary" onClick={prev} disabled={idx===0}>הקודם</Button>
-              <Button className="kf-cta" onClick={next} disabled={idx===items.length-1}>הבא</Button>
+            <div className="mt-8">
+              <Achievements progress={progress} />
             </div>
-            <div className="text-white/70 text-sm">התקדמות: {percent}%</div>
           </div>
-        </div>
+        )}
 
-        <div className="mt-8">
-          <Achievements progress={progress} />
-        </div>
+        {/* Game Completed Screen */}
+        {gameMode === 'completed' && (
+          <div className="mt-6">
+            <div className="kf-glass kf-card p-8 text-center max-w-2xl mx-auto">
+              <div className="text-6xl mb-4">🎉</div>
+              <h1 className="kf-title text-3xl md:text-4xl mb-4">כל הכבוד!</h1>
+              <p className="text-white/90 text-lg mb-4">
+                סיימת את המשחק עם ציון של <strong>{score}</strong> מתוך <strong>{items.length}</strong>
+              </p>
+              <p className="text-white/70 mb-6">
+                אחוז הצלחה: <strong>{Math.round((score / items.length) * 100)}%</strong>
+              </p>
+              
+              <div className="flex flex-col md:flex-row gap-4 justify-center">
+                <Button onClick={startNewGame} className="kf-cta">
+                  🔄 שחק שוב עם אותן הגדרות
+                </Button>
+                <Button onClick={backToSetup} variant="secondary">
+                  ⚙️ שנה הגדרות ושחק שוב
+                </Button>
+              </div>
+              
+              <div className="mt-6 p-4 bg-white/10 rounded-lg">
+                <p className="text-white/80 text-sm">
+                  💡 <strong>רוצה אתגר חדש?</strong><br/>
+                  נסו קטגוריה אחרת או רמת קושי גבוהה יותר!
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

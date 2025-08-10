@@ -47,6 +47,32 @@ body{ font-family: 'Heebo', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI'
 .kf-fade-in{ animation: kfFade 500ms ease-out both; }
 @keyframes kfFade{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform: translateY(0);} }
 
+/* Additional animations for smooth category flow */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth scrolling for all elements */
+html {
+  scroll-behavior: smooth;
+}
+
 .kf-play{ border-radius: 999px; background: rgba(255,255,255,0.08); border:1px solid var(--kf-border); padding:10px 14px; color:#fff; display:inline-flex; align-items:center; gap:8px; }
 .kf-play:hover{ background: rgba(255,255,255,0.12); transition: background 180ms ease; }
 
