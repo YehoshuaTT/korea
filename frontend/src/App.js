@@ -25,16 +25,74 @@ const useUserId = () => {
 };
 
 const speak = (text) => {
+  console.log('Trying to speak:', text);
   try {
-    const u = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
-    if (koVoice) u.voice = koVoice;
-    u.lang = "ko-KR";
-    u.rate = 1.0;
-    window.speechSynthesis.speak(u);
+    // בדיקה אם Speech Synthesis זמין
+    if (!window.speechSynthesis) {
+      console.error('Speech synthesis not supported');
+      alert('הקראה קולית לא נתמכת בדפדפן זה');
+      return;
+    }
+
+    // עצירת הקראה קודמת
+    window.speechSynthesis.cancel();
+    
+    // המתנה קצרה אחרי ביטול כדי להימנע מ-interrupted
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text);
+      
+      // טעינת הקולות (לפעמים צריך זמן)
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        console.log('Available voices:', voices.length);
+        
+        const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
+        console.log('Korean voice found:', koVoice ? koVoice.name : 'None');
+        
+        if (koVoice) {
+          u.voice = koVoice;
+        }
+        
+        u.lang = "ko-KR";
+        u.rate = 0.9; // קצת יותר לאט
+        u.pitch = 1.0;
+        u.volume = 1.0;
+        
+        // event listeners לבדיקה
+        u.onstart = () => console.log('Speech started successfully');
+        u.onend = () => console.log('Speech ended successfully');
+        u.onerror = (e) => {
+          console.error('Speech error:', e.error, e);
+          if (e.error === 'interrupted') {
+            console.log('Speech was interrupted, trying again...');
+            // נסיון נוסף אחרי המתנה קצרה
+            setTimeout(() => {
+              window.speechSynthesis.speak(u);
+            }, 100);
+          }
+        };
+        
+        // בדיקה אם Speech Synthesis לא עסוק
+        if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+          window.speechSynthesis.speak(u);
+          console.log('Speech synthesis initiated successfully');
+        } else {
+          console.log('Speech synthesis is busy, waiting...');
+          setTimeout(() => window.speechSynthesis.speak(u), 200);
+        }
+      };
+
+      // אם הקולות עדיין לא נטענו, חכה לטעינה
+      if (window.speechSynthesis.getVoices().length === 0) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      } else {
+        loadVoices();
+      }
+    }, 100); // המתנה של 100ms
+    
   } catch (e) {
-    console.warn("Speech synthesis not available", e);
+    console.error("Speech synthesis error:", e);
+    alert('שגיאה בהקראה קולית: ' + e.message);
   }
 };
 
@@ -389,10 +447,10 @@ const CardDeckGame = () => {
 
   // Difficulty levels
   const difficulties = [
-    { id: 'easy', name: 'קל (12 קלפים)', count: 12, description: 'מילים בסיסיות' },
-    { id: 'medium', name: 'בינוני (24 קלפים)', count: 24, description: 'מילים נפוצות' },
-    { id: 'hard', name: 'קשה (50 קלפים)', count: 50, description: 'מילים מתקדמות' },
-    { id: 'expert', name: 'מומחה (100+ קלפים)', count: 100, description: 'כל המילים' }
+    { id: 'easy', name: 'קל (10 קלפים)', count: 10, description: 'מילים בסיסיות' },
+    { id: 'medium', name: 'בינוני (20 קלפים)', count: 20, description: 'מילים נפוצות' },
+    { id: 'hard', name: 'קשה (40 קלפים)', count: 40, description: 'מילים מתקדמות' },
+    { id: 'expert', name: 'מומחה (כל המילים)', count: 200, description: 'כל המילים בקטגוריה' }
   ];
 
   const current = items[idx] || {ko:'', he:'', rom:''};
@@ -413,6 +471,11 @@ const CardDeckGame = () => {
         setIdx(0);
         setScore(0);
         console.log(`נטענו ${res.data.count} קלפים מקטגוריה: ${categories.find(c => c.id === selectedCategory)?.name || 'כל הקטגוריות'}`);
+        
+        // הודעה למשתמש אם יש פחות קלפים מהמבוקש
+        if (res.data.count < difficulty.count) {
+          console.log(`שימו לב: בקטגוריה זו יש רק ${res.data.count} מילים במקום ${difficulty.count} שביקשתם`);
+        }
       } catch (e) {
         console.error("שגיאה בטעינת קלפים:", e);
         console.error("Error details:", e.response?.data, e.response?.status);
@@ -437,7 +500,24 @@ const CardDeckGame = () => {
     setSelected(null); setCorrect(null);
   }, [idx, items]);
 
-  const onPlay = () => speak(current.ko);
+  const onPlay = () => {
+    console.log('Play button clicked, current word:', current.ko);
+    speak(current.ko);
+  };
+
+  // פונקציה חלופית להקראה
+  const playSimple = () => {
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(current.ko);
+      utterance.lang = 'ko-KR';
+      utterance.rate = 0.8;
+      window.speechSynthesis.speak(utterance);
+      console.log('Simple speech initiated');
+    } catch (e) {
+      console.error('Simple speech failed:', e);
+    }
+  };
 
   const answer = async (opt) => {
     setSelected(opt);
@@ -614,7 +694,10 @@ const CardDeckGame = () => {
                   <div className="text-4xl md:text-5xl mt-2" style={{fontFamily: 'Noto Sans KR, Heebo, sans-serif'}}>{current.ko}</div>
                   <div className="text-white/70 mt-1">({current.rom})</div>
                 </div>
-                <button className="kf-play" onClick={onPlay}><Play size={18} /> נגן</button>
+                <div className="flex gap-2">
+                  <button className="kf-play" onClick={onPlay}><Play size={18} /> נגן</button>
+                  <button className="kf-play bg-blue-500/20" onClick={playSimple}><Volume2 size={18} /> חלופי</button>
+                </div>
               </div>
 
               <div className="mt-6 grid md:grid-cols-3 gap-3">
